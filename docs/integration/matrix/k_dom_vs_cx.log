@@ -1,0 +1,140 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AutoMatch: mapa=cratera_kepler modo=domination jogadores=vs,cx
+STATUS t=01:00 [P0 vs vivo u=7 s=5 sup=57 ene=219 pop=18/40 lp=0] [P1 cx vivo u=7 s=5 sup=22 ene=260 pop=24/40 lp=0] perf: ents=41 fisica_ms_media=27.61 pico=30.54
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+STATUS t=02:00 [P0 vs vivo u=9 s=7 sup=383 ene=552 pop=20/40 lp=1] [P1 cx vivo u=2 s=7 sup=44 ene=380 pop=11/40 lp=1] perf: ents=41 fisica_ms_media=26.59 pico=77.62
+STATUS t=03:00 [P0 vs vivo u=3 s=7 sup=344 ene=707 pop=10/40 lp=2] [P1 cx vivo u=7 s=7 sup=41 ene=461 pop=25/40 lp=3] perf: ents=42 fisica_ms_media=16.70 pico=77.62
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+STATUS t=04:00 [P0 vs vivo u=0 s=7 sup=219 ene=837 pop=4/40 lp=3] [P1 cx vivo u=14 s=7 sup=447 ene=612 pop=39/40 lp=6] perf: ents=46 fisica_ms_media=14.55 pico=77.62
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+STATUS t=05:00 [P0 vs vivo u=3 s=7 sup=161 ene=740 pop=8/40 lp=4] [P1 cx vivo u=11 s=8 sup=48 ene=215 pop=38/60 lp=7] perf: ents=47 fisica_ms_media=15.84 pico=77.62
+RESULT {"players":[{"alive":true,"faction":"vs","id":0,"stats":{"buildings_built":6,"buildings_lost":0,"crates":4,"damage_dealt":8732.78567812594,"energy_gathered":1666.39166666688,"kills":18,"points_captured":8,"powers_used":2,"supplies_gathered":5021.41666666661,"units_built":46,"units_lost":43},"structures":7,"team":0,"units":6},{"alive":true,"faction":"cx","id":1,"stats":{"buildings_built":7,"buildings_lost":0,"crates":3,"damage_dealt":10136.493424581,"energy_gathered":1679.26666666677,"kills":43,"points_captured":12,"powers_used":1,"supplies_gathered":5739.40833333397,"units_built":26,"units_lost":18},"structures":8,"team":1,"units":11},{"perf":{"entities_peak":51,"physics_ms_peak":77.62}}],"result":"win","time":324.350000000034,"winning_team":1}
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+MATRIX name=k_dom_vs_cx rc=0 wall=33

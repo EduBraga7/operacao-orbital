@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AutoMatch: mapa=selva_kaeli modo=domination jogadores=cx,vs,cet,cx
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+STATUS t=01:00 [P0 cx vivo u=6 s=5 sup=59 ene=292 pop=21/40 lp=0] [P1 vs vivo u=9 s=5 sup=24 ene=264 pop=22/40 lp=0] [P2 cet vivo u=8 s=5 sup=54 ene=234 pop=28/40 lp=0] [P3 cx vivo u=6 s=5 sup=110 ene=243 pop=21/40 lp=0] perf: ents=75 fisica_ms_media=14.39 pico=35.11
+STATUS t=02:00 [P0 cx vivo u=5 s=6 sup=69 ene=432 pop=20/40 lp=0] [P1 vs vivo u=6 s=7 sup=199 ene=542 pop=16/40 lp=1] [P2 cet vivo u=14 s=7 sup=262 ene=485 pop=38/40 lp=2] [P3 cx vivo u=4 s=7 sup=100 ene=423 pop=15/40 lp=0] perf: ents=84 fisica_ms_media=6.17 pico=35.11
+STATUS t=03:00 [P0 cx vivo u=8 s=7 sup=46 ene=475 pop=24/40 lp=2] [P1 vs vivo u=4 s=7 sup=269 ene=959 pop=12/40 lp=1] [P2 cet vivo u=15 s=7 sup=334 ene=438 pop=40/40 lp=3] [P3 cx vivo u=4 s=7 sup=110 ene=639 pop=18/40 lp=0] perf: ents=89 fisica_ms_media=7.77 pico=35.11
+ERROR: Attempted to use 'has' an object into a TypedArray, that does not inherit from 'GDScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:137)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+ERROR: Condition "!_p->typed.validate(value, "use 'has'")" is true. Returning: false
+   at: has (core/variant/array.cpp:499)
+   GDScript backtrace (most recent call first):
+       [0] _on_entity_died (res://scripts/core/PlayerController.gd:371)
+       [1] on_entity_died (res://scripts/core/Game.gd:825)
+       [2] die (res://scripts/entities/Entity.gd:163)
+       [3] _collect (res://scripts/entities/SupplyCrate.gd:138)
+       [4] tick (res://scripts/entities/SupplyCrate.gd:121)
+       [5] _physics_process (res://scripts/core/Game.gd:614)
+RESULT {"players":[{"alive":true,"faction":"cx","id":0,"stats":{"buildings_built":6,"buildings_lost":0,"crates":0,"damage_dealt":6915.07,"energy_gathered":871.033333333539,"kills":26,"points_captured":6,"powers_used":0,"supplies_gathered":2941.00833333359,"units_built":20,"units_lost":11},"structures":7,"team":0,"units":12},{"alive":true,"faction":"vs","id":1,"stats":{"buildings_built":6,"buildings_lost":0,"crates":1,"damage_dealt":5550.84278181817,"energy_gathered":1379.5250000002,"kills":11,"points_captured":7,"powers_used":0,"supplies_gathered":3117.74166666668,"units_built":35,"units_lost":34},"structures":7,"team":1,"units":4},{"alive":true,"faction":"cet","id":2,"stats":{"buildings_built":7,"buildings_lost":0,"crates":1,"damage_dealt":8200.06999999999,"energy_gathered":1251.07500000005,"kills":26,"points_captured":10,"powers_used":0,"supplies_gathered":3864.81666666617,"units_built":23,"units_lost":6},"structures":8,"team":0,"units":20},{"alive":true,"faction":"cx","id":3,"stats":{"buildings_built":6,"buildings_lost":0,"crates":0,"damage_dealt":3276.3175,"energy_gathered":914.058333333467,"kills":6,"points_captured":4,"powers_used":0,"supplies_gathered":3006.96666666665,"units_built":20,"units_lost":18},"structures":7,"team":1,"units":5},{"perf":{"entities_peak":100,"physics_ms_peak":36.42}}],"result":"win","time":219.0833333334,"winning_team":0}
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+MATRIX name=s_dom_2v2 rc=0 wall=30

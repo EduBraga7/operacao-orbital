@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AutoMatch: mapa=plato_ferrugem modo=domination jogadores=cet,cx
+STATUS t=01:00 [P0 cet vivo u=5 s=5 sup=20 ene=274 pop=20/40 lp=0] [P1 cx vivo u=6 s=5 sup=47 ene=259 pop=24/40 lp=0] perf: ents=38 fisica_ms_media=10.11 pico=19.55
+STATUS t=02:00 [P0 cet vivo u=12 s=5 sup=34 ene=476 pop=35/40 lp=0] [P1 cx vivo u=11 s=7 sup=37 ene=504 pop=37/40 lp=0] perf: ents=54 fisica_ms_media=9.41 pico=19.55
+STATUS t=03:00 [P0 cet vivo u=15 s=6 sup=84 ene=611 pop=40/40 lp=0] [P1 cx vivo u=14 s=7 sup=357 ene=589 pop=40/40 lp=0] perf: ents=63 fisica_ms_media=7.30 pico=19.55
+STATUS t=04:00 [P0 cet vivo u=20 s=7 sup=21 ene=766 pop=57/60 lp=0] [P1 cx vivo u=19 s=8 sup=21 ene=727 pop=58/60 lp=0] perf: ents=75 fisica_ms_media=11.74 pico=19.55
+STATUS t=05:00 [P0 cet vivo u=23 s=7 sup=69 ene=821 pop=60/60 lp=1] [P1 cx vivo u=21 s=8 sup=443 ene=762 pop=60/60 lp=1] perf: ents=80 fisica_ms_media=17.42 pico=29.22
+RESULT {"players":[{"alive":true,"faction":"cet","id":0,"stats":{"buildings_built":6,"buildings_lost":0,"crates":0,"damage_dealt":5026.697951411,"energy_gathered":2155.23333333269,"kills":7,"points_captured":6,"powers_used":1,"supplies_gathered":4981.15833333422,"units_built":24,"units_lost":16},"structures":8,"team":0,"units":14},{"alive":true,"faction":"cx","id":1,"stats":{"buildings_built":7,"buildings_lost":0,"crates":0,"damage_dealt":6131.05560233139,"energy_gathered":2281.50833333348,"kills":16,"points_captured":7,"powers_used":3,"supplies_gathered":6236.58333333426,"units_built":21,"units_lost":7},"structures":8,"team":1,"units":17},{"perf":{"entities_peak":80,"physics_ms_peak":29.22}}],"result":"win","time":356.933333333337,"winning_team":1}
+WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+MATRIX name=p_dom_cet_cx rc=0 wall=56

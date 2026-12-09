@@ -1,0 +1,27 @@
+k_cet_cx|--players=cet,cx --map=cratera_kepler --diff=normal --seed=11
+k_cx_cet|--players=cx,cet --map=cratera_kepler --diff=normal --seed=12
+k_cet_vs|--players=cet,vs --map=cratera_kepler --diff=normal --seed=13
+k_vs_cet|--players=vs,cet --map=cratera_kepler --diff=normal --seed=14
+k_cx_vs|--players=cx,vs --map=cratera_kepler --diff=normal --seed=15
+k_vs_cx|--players=vs,cx --map=cratera_kepler --diff=normal --seed=16
+p_cet_cx|--players=cet,cx --map=plato_ferrugem --diff=normal --seed=21
+p_cet_vs|--players=cet,vs --map=plato_ferrugem --diff=normal --seed=22
+p_cx_vs|--players=cx,vs --map=plato_ferrugem --diff=normal --seed=23
+s_cx_cet|--players=cx,cet --map=selva_kaeli --diff=normal --seed=31
+s_vs_cx|--players=vs,cx --map=selva_kaeli --diff=normal --seed=32
+v_vs_cet|--players=vs,cet --map=vale_thule --diff=normal --seed=41
+v_cx_vs|--players=cx,vs --map=vale_thule --diff=normal --seed=42
+k_cet_cet|--players=cet,cet --map=cratera_kepler --diff=normal --seed=51
+p_cx_cx|--players=cx,cx --map=plato_ferrugem --diff=normal --seed=52
+v_vs_vs|--players=vs,vs --map=vale_thule --diff=normal --seed=53
+k_dif_cet_nor_cx|--players=cet,cx --map=cratera_kepler --diff=dificil,normal --seed=61
+p_bru_vs_dif_cet|--players=vs,cet --map=plato_ferrugem --diff=brutal,dificil --seed=62
+s_fac_cx_fac_vs|--players=cx,vs --map=selva_kaeli --diff=facil --seed=63
+s_2v2|--players=cet,cx,vs,cet --teams=0,1,0,1 --map=selva_kaeli --diff=normal --seed=71
+v_2v2_mix|--players=vs,cx,cet,vs --teams=0,1,0,1 --map=vale_thule --diff=dificil,normal,normal,dificil --seed=72
+v_ffa4|--players=cet,cx,vs,cx --teams=0,1,2,3 --map=vale_thule --diff=normal --seed=73
+p_dom_cet_cx|--players=cet,cx --map=plato_ferrugem --mode=domination --diff=normal --seed=81
+k_dom_vs_cx|--players=vs,cx --map=cratera_kepler --mode=domination --diff=normal --seed=82
+s_dom_2v2|--players=cx,vs,cet,cx --teams=0,1,0,1 --map=selva_kaeli --mode=domination --diff=normal --seed=83
+v_surv_cet|--players=cet --teams=0 --map=vale_thule --mode=survival --diff=normal --seed=91 --max-time=1200
+s_surv_cx_vs|--players=cx,vs --teams=0,0 --map=selva_kaeli --mode=survival --diff=normal --seed=92 --max-time=1200

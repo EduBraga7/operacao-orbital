@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/Game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/core/MapBuilder.gd" id="2_map"]
+[ext_resource type="Script" path="res://scripts/systems/Effects.gd" id="3_fx"]
+[ext_resource type="PackedScene" path="res://scenes/core/RTSCamera.tscn" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/systems/FogOfWar.gd" id="5_fog"]
+[ext_resource type="Script" path="res://scripts/systems/PowersSystem.gd" id="6_powers"]
+[ext_resource type="Script" path="res://scripts/core/ModeController.gd" id="7_mode"]
+[ext_resource type="Script" path="res://scripts/core/PlayerController.gd" id="8_ctrl"]
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="9_hud"]
+
+[sub_resource type="Environment" id="Environment_game"]
+background_mode = 1
+background_color = Color(0.05, 0.06, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.6, 0.7, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+
+[node name="Game" type="Node3D"]
+process_physics_priority = -10
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_game")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.286788, 0.409576, 0, 0.819152, 0.573576, -0.5, -0.496732, 0.709406, 0, 40, 0)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 240.0
+
+[node name="Map" type="Node3D" parent="."]
+script = ExtResource("2_map")
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="Neutral" type="Node3D" parent="Entities"]
+
+[node name="Buildings" type="Node3D" parent="Entities"]
+
+[node name="Units" type="Node3D" parent="Entities"]
+
+[node name="Effects" type="Node3D" parent="."]
+script = ExtResource("3_fx")
+
+[node name="RTSCamera" parent="." instance=ExtResource("4_cam")]
+
+[node name="FogOfWar" type="Node3D" parent="."]
+script = ExtResource("5_fog")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Powers" type="Node" parent="."]
+script = ExtResource("6_powers")
+
+[node name="Mode" type="Node" parent="."]
+script = ExtResource("7_mode")
+
+[node name="PlayerController" type="Node" parent="."]
+script = ExtResource("8_ctrl")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 5
+script = ExtResource("9_hud")

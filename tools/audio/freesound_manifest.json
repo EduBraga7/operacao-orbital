@@ -1,0 +1,660 @@
+{
+  "sfx": {
+    "shot_rifle": [
+      {
+        "file": "shot_rifle.wav",
+        "id": 415912,
+        "name": "Heathers Gunshot Effect2.wav",
+        "author": "okieactor",
+        "url": "https://freesound.org/people/okieactor/sounds/415912/",
+        "dur": 0.878
+      },
+      {
+        "file": "shot_rifle_1.wav",
+        "id": 391725,
+        "name": "Battle Rifle.wav",
+        "author": "morganpurkis",
+        "url": "https://freesound.org/people/morganpurkis/sounds/391725/",
+        "dur": 0.882
+      },
+      {
+        "file": "shot_rifle_2.wav",
+        "id": 563015,
+        "name": "a loud gunshot in the woods",
+        "author": "florianreichelt",
+        "url": "https://freesound.org/people/florianreichelt/sounds/563015/",
+        "dur": 0.9
+      }
+    ],
+    "shot_laser": [
+      {
+        "file": "shot_laser.wav",
+        "id": 440654,
+        "name": "SciFi Blaster",
+        "author": "SeanSecret",
+        "url": "https://freesound.org/people/SeanSecret/sounds/440654/",
+        "dur": 0.75
+      },
+      {
+        "file": "shot_laser_1.wav",
+        "id": 881279,
+        "name": "Lightning Gun Shot",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/881279/",
+        "dur": 0.685
+      },
+      {
+        "file": "shot_laser_2.wav",
+        "id": 881262,
+        "name": "Alien Blaster",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/881262/",
+        "dur": 0.712
+      }
+    ],
+    "shot_plasma": [
+      {
+        "file": "shot_plasma.wav",
+        "id": 752035,
+        "name": "Bullet-scifi",
+        "author": "Bachsambora",
+        "url": "https://freesound.org/people/Bachsambora/sounds/752035/",
+        "dur": 0.9
+      },
+      {
+        "file": "shot_plasma_1.wav",
+        "id": 881265,
+        "name": "Quick Charge Ready",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/881265/",
+        "dur": 0.879
+      },
+      {
+        "file": "shot_plasma_2.wav",
+        "id": 881263,
+        "name": "Weapon Charge Up",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/881263/",
+        "dur": 0.9
+      }
+    ],
+    "shot_rocket": [
+      {
+        "file": "shot_rocket.wav",
+        "id": 521377,
+        "name": "Rocket Launch",
+        "author": "Jarusca",
+        "url": "https://freesound.org/people/Jarusca/sounds/521377/",
+        "dur": 1.329
+      },
+      {
+        "file": "shot_rocket_1.wav",
+        "id": 189327,
+        "name": "missile lock on sound",
+        "author": "Alxy",
+        "url": "https://freesound.org/people/Alxy/sounds/189327/",
+        "dur": 1.499
+      },
+      {
+        "file": "shot_rocket_2.wav",
+        "id": 151858,
+        "name": "Missile firing fl.mp3",
+        "author": "NHMWretched",
+        "url": "https://freesound.org/people/NHMWretched/sounds/151858/",
+        "dur": 1.5
+      }
+    ],
+    "shot_cannon": [
+      {
+        "file": "shot_cannon.wav",
+        "id": 127845,
+        "name": "Tank fire Mixed.wav",
+        "author": "GaryQ",
+        "url": "https://freesound.org/people/GaryQ/sounds/127845/",
+        "dur": 1.6
+      },
+      {
+        "file": "shot_cannon_1.wav",
+        "id": 184650,
+        "name": "Cannon1.wav",
+        "author": "Isaac200000",
+        "url": "https://freesound.org/people/Isaac200000/sounds/184650/",
+        "dur": 1.518
+      },
+      {
+        "file": "shot_cannon_2.wav",
+        "id": 168707,
+        "name": "Tank Firing",
+        "author": "qubodup",
+        "url": "https://freesound.org/people/qubodup/sounds/168707/",
+        "dur": 0.902
+      }
+    ],
+    "shot_artillery": [
+      {
+        "file": "shot_artillery.wav",
+        "id": 853281,
+        "name": "Deep Boom Heavy Cannon Fire - Game SFX (2 of 2)",
+        "author": "el_boss",
+        "url": "https://freesound.org/people/el_boss/sounds/853281/",
+        "dur": 2.002
+      },
+      {
+        "file": "shot_artillery_1.wav",
+        "id": 757038,
+        "name": "fx_explosion",
+        "author": "harrisonlace",
+        "url": "https://freesound.org/people/harrisonlace/sounds/757038/",
+        "dur": 1.712
+      }
+    ],
+    "shot_flame": [
+      {
+        "file": "shot_flame.wav",
+        "id": 244926,
+        "name": "fire-whoosh.wav",
+        "author": "hnhnh",
+        "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+        "dur": 1.3
+      },
+      {
+        "file": "shot_flame_1.wav",
+        "id": 178886,
+        "name": "red whoosh gladiator 04.wav",
+        "author": "martian",
+        "url": "https://freesound.org/people/martian/sounds/178886/",
+        "dur": 1.3
+      }
+    ],
+    "hit_melee": [
+      {
+        "file": "hit_melee.wav",
+        "id": 442769,
+        "name": "Sword Hit",
+        "author": "qubodup",
+        "url": "https://freesound.org/people/qubodup/sounds/442769/",
+        "dur": 0.52
+      },
+      {
+        "file": "hit_melee_1.wav",
+        "id": 326867,
+        "name": "Sword_Clash (9).wav",
+        "author": "JohnBuhr",
+        "url": "https://freesound.org/people/JohnBuhr/sounds/326867/",
+        "dur": 0.7
+      },
+      {
+        "file": "hit_melee_2.wav",
+        "id": 326862,
+        "name": "Sword_Clash (57).wav",
+        "author": "JohnBuhr",
+        "url": "https://freesound.org/people/JohnBuhr/sounds/326862/",
+        "dur": 0.586
+      }
+    ],
+    "explosion_small": [
+      {
+        "file": "explosion_small.wav",
+        "id": 337298,
+        "name": "Explosion008.wav",
+        "author": "klangfabrik",
+        "url": "https://freesound.org/people/klangfabrik/sounds/337298/",
+        "dur": 1.799
+      },
+      {
+        "file": "explosion_small_1.wav",
+        "id": 186950,
+        "name": "toy_cannon_shot.wav",
+        "author": "ReadeOnly",
+        "url": "https://freesound.org/people/ReadeOnly/sounds/186950/",
+        "dur": 0.634
+      },
+      {
+        "file": "explosion_small_2.wav",
+        "id": 193429,
+        "name": "Projectile Hit",
+        "author": "unfa",
+        "url": "https://freesound.org/people/unfa/sounds/193429/",
+        "dur": 1.281
+      }
+    ],
+    "explosion_big": [
+      {
+        "file": "explosion_big.wav",
+        "id": 220062,
+        "name": "Explosion004.wav",
+        "author": "klangfabrik",
+        "url": "https://freesound.org/people/klangfabrik/sounds/220062/",
+        "dur": 3.2
+      }
+    ],
+    "hit_metal": [
+      {
+        "file": "hit_metal.wav",
+        "id": 406562,
+        "name": "hit - metallic 01.wav",
+        "author": "Anthousai",
+        "url": "https://freesound.org/people/Anthousai/sounds/406562/",
+        "dur": 0.273
+      },
+      {
+        "file": "hit_metal_1.wav",
+        "id": 337837,
+        "name": "med-metal-hit-03.wav",
+        "author": "newagesoup",
+        "url": "https://freesound.org/people/newagesoup/sounds/337837/",
+        "dur": 0.7
+      },
+      {
+        "file": "hit_metal_2.wav",
+        "id": 406492,
+        "name": "hit - metallic - garbage can 01.wav",
+        "author": "Anthousai",
+        "url": "https://freesound.org/people/Anthousai/sounds/406492/",
+        "dur": 0.658
+      }
+    ],
+    "death_infantry": [
+      {
+        "file": "death_infantry.wav",
+        "id": 800870,
+        "name": "Soldier-DeathHit",
+        "author": "TyrantTim",
+        "url": "https://freesound.org/people/TyrantTim/sounds/800870/",
+        "dur": 0.78
+      },
+      {
+        "file": "death_infantry_1.wav",
+        "id": 547197,
+        "name": "Voice_AdultMale_PainGrunts_18.wav",
+        "author": "MrFossy",
+        "url": "https://freesound.org/people/MrFossy/sounds/547197/",
+        "dur": 0.279
+      }
+    ],
+    "death_vehicle": [
+      {
+        "file": "death_vehicle.wav",
+        "id": 67617,
+        "name": "Metal Crash Collision",
+        "author": "qubodup",
+        "url": "https://freesound.org/people/qubodup/sounds/67617/",
+        "dur": 0.761
+      },
+      {
+        "file": "death_vehicle_1.wav",
+        "id": 634778,
+        "name": "Metal crash.mp3",
+        "author": "5plus5equalspatata",
+        "url": "https://freesound.org/people/5plus5equalspatata/sounds/634778/",
+        "dur": 1.444
+      }
+    ],
+    "build_start": [
+      {
+        "file": "build_start.wav",
+        "id": 696746,
+        "name": "lever.wav",
+        "author": "Krokulator",
+        "url": "https://freesound.org/people/Krokulator/sounds/696746/",
+        "dur": 0.725
+      }
+    ],
+    "upgrade_complete": [
+      {
+        "file": "upgrade_complete.wav",
+        "id": 878599,
+        "name": "Power Up Charge",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/878599/",
+        "dur": 1.681
+      }
+    ],
+    "select": [
+      {
+        "file": "select.wav",
+        "id": 367997,
+        "name": "Sci Fi Interface",
+        "author": "Jofae",
+        "url": "https://freesound.org/people/Jofae/sounds/367997/",
+        "dur": 0.35
+      },
+      {
+        "file": "select_1.wav",
+        "id": 702805,
+        "name": "Futuristic Inspect Sound, UI, or In-Game Notification.wav",
+        "author": "LilMati",
+        "url": "https://freesound.org/people/LilMati/sounds/702805/",
+        "dur": 0.33
+      }
+    ],
+    "move_ack": [
+      {
+        "file": "move_ack.wav",
+        "id": 842282,
+        "name": "Roger_beep_rus",
+        "author": "stano458",
+        "url": "https://freesound.org/people/stano458/sounds/842282/",
+        "dur": 0.45
+      }
+    ],
+    "power_ready": [
+      {
+        "file": "power_ready.wav",
+        "id": 881267,
+        "name": "Weapon Power On Ready",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/881267/",
+        "dur": 1.194
+      }
+    ],
+    "power_strike": [
+      {
+        "file": "power_strike.wav",
+        "id": 149966,
+        "name": "Muffled Distant Explosion",
+        "author": "NenadSimic",
+        "url": "https://freesound.org/people/NenadSimic/sounds/149966/",
+        "dur": 2.096
+      }
+    ],
+    "power_beam": [
+      {
+        "file": "power_beam.wav",
+        "id": 440144,
+        "name": "SciFi Gun - Plasma Hyper Lance 2",
+        "author": "dpren",
+        "url": "https://freesound.org/people/dpren/sounds/440144/",
+        "dur": 2.917
+      }
+    ],
+    "power_emp": [
+      {
+        "file": "power_emp.wav",
+        "id": 428073,
+        "name": "Sub Drop Smooth.wav",
+        "author": "newagesoup",
+        "url": "https://freesound.org/people/newagesoup/sounds/428073/",
+        "dur": 2.8
+      }
+    ],
+    "power_spawn": [
+      {
+        "file": "power_spawn.wav",
+        "id": 856168,
+        "name": "Cyberpunk Glitch Hologram Transition Whoosh",
+        "author": "brktkrgll",
+        "url": "https://freesound.org/people/brktkrgll/sounds/856168/",
+        "dur": 1.892
+      }
+    ],
+    "reveal": [
+      {
+        "file": "reveal.wav",
+        "id": 371178,
+        "name": "Sonar sweep beep",
+        "author": "SamsterBirdies",
+        "url": "https://freesound.org/people/SamsterBirdies/sounds/371178/",
+        "dur": 1.427
+      }
+    ],
+    "crate": [
+      {
+        "file": "crate.wav",
+        "id": 698136,
+        "name": "Metal click",
+        "author": "alexdarek",
+        "url": "https://freesound.org/people/alexdarek/sounds/698136/",
+        "dur": 0.286
+      }
+    ],
+    "ui_click": [
+      {
+        "file": "ui_click.wav",
+        "id": 448086,
+        "name": "Normal click",
+        "author": "Breviceps",
+        "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+        "dur": 0.077
+      }
+    ],
+    "ui_hover": [
+      {
+        "file": "ui_hover.wav",
+        "id": 528561,
+        "name": "Soft UI Button Click",
+        "author": "Jummit",
+        "url": "https://freesound.org/people/Jummit/sounds/528561/",
+        "dur": 0.122
+      }
+    ],
+    "ui_error": [
+      {
+        "file": "ui_error.wav",
+        "id": 869284,
+        "name": "19_UI_Game_Error_SFX",
+        "author": "SignatureSoundsOrg",
+        "url": "https://freesound.org/people/SignatureSoundsOrg/sounds/869284/",
+        "dur": 0.492
+      }
+    ],
+    "alert_attack": [
+      {
+        "file": "alert_attack.wav",
+        "id": 389510,
+        "name": "Digital Siren Alarm Loop.wav",
+        "author": "bbrocer",
+        "url": "https://freesound.org/people/bbrocer/sounds/389510/",
+        "dur": 0.984
+      }
+    ],
+    "alert_info": [
+      {
+        "file": "alert_info.wav",
+        "id": 157539,
+        "name": "Click",
+        "author": "NenadSimic",
+        "url": "https://freesound.org/people/NenadSimic/sounds/157539/",
+        "dur": 0.23
+      }
+    ],
+    "victory": [
+      {
+        "file": "victory.wav",
+        "id": 812467,
+        "name": "Angelic Fanfare 1",
+        "author": "qubodup",
+        "url": "https://freesound.org/people/qubodup/sounds/812467/",
+        "dur": 4.338
+      }
+    ],
+    "wave_incoming": [
+      {
+        "file": "wave_incoming.wav",
+        "id": 720204,
+        "name": "Booga Booga War Horn Variant 4",
+        "author": "Palaniru",
+        "url": "https://freesound.org/people/Palaniru/sounds/720204/",
+        "dur": 3.0
+      }
+    ],
+    "hit_shield": [
+      {
+        "file": "hit_shield.wav",
+        "id": 702771,
+        "name": "Force Field 01.wav",
+        "author": "LilMati",
+        "url": "https://freesound.org/people/LilMati/sounds/702771/",
+        "dur": 0.85
+      },
+      {
+        "file": "hit_shield_1.wav",
+        "id": 787866,
+        "name": "Force Field Knock",
+        "author": "modusmogulus",
+        "url": "https://freesound.org/people/modusmogulus/sounds/787866/",
+        "dur": 0.85
+      },
+      {
+        "file": "hit_shield_2.wav",
+        "id": 209855,
+        "name": "Energy Field Loop 3",
+        "author": "unfa",
+        "url": "https://freesound.org/people/unfa/sounds/209855/",
+        "dur": 0.85
+      }
+    ],
+    "death_building": [
+      {
+        "file": "death_building.wav",
+        "id": 712918,
+        "name": "building collapse / demolition",
+        "author": "greyfeather",
+        "url": "https://freesound.org/people/greyfeather/sounds/712918/",
+        "dur": 3.14
+      },
+      {
+        "file": "death_building_1.wav",
+        "id": 132929,
+        "name": "Explosion and Rubble/Debris",
+        "author": "deleted_user_1887925",
+        "url": "https://freesound.org/people/deleted_user_1887925/sounds/132929/",
+        "dur": 3.5
+      }
+    ],
+    "build_complete": [
+      {
+        "file": "build_complete.wav",
+        "id": 50888,
+        "name": "Car Door Porter Unlocking.wav",
+        "author": "RutgerMuller",
+        "url": "https://freesound.org/people/RutgerMuller/sounds/50888/",
+        "dur": 0.891
+      }
+    ],
+    "unit_ready": [
+      {
+        "file": "unit_ready.wav",
+        "id": 782969,
+        "name": "Good Phone Notification Sound",
+        "author": "qubodup",
+        "url": "https://freesound.org/people/qubodup/sounds/782969/",
+        "dur": 0.476
+      }
+    ],
+    "research_complete": [
+      {
+        "file": "research_complete.wav",
+        "id": 878614,
+        "name": "Gem Sparkle",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/878614/",
+        "dur": 1.731
+      }
+    ],
+    "attack_ack": [
+      {
+        "file": "attack_ack.wav",
+        "id": 584179,
+        "name": "Radar",
+        "author": "unfa",
+        "url": "https://freesound.org/people/unfa/sounds/584179/",
+        "dur": 0.556
+      },
+      {
+        "file": "attack_ack_1.wav",
+        "id": 883510,
+        "name": "Barcode Scanner Beep",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/883510/",
+        "dur": 0.408
+      }
+    ],
+    "ability": [
+      {
+        "file": "ability.wav",
+        "id": 683101,
+        "name": "quick woosh",
+        "author": "florianreichelt",
+        "url": "https://freesound.org/people/florianreichelt/sounds/683101/",
+        "dur": 0.306
+      }
+    ],
+    "power_heal": [
+      {
+        "file": "power_heal.wav",
+        "id": 879797,
+        "name": "Shine Chime",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+        "dur": 1.634
+      }
+    ],
+    "teleport": [
+      {
+        "file": "teleport.wav",
+        "id": 735062,
+        "name": "Fast Warp In",
+        "author": "GammaGool",
+        "url": "https://freesound.org/people/GammaGool/sounds/735062/",
+        "dur": 0.882
+      }
+    ],
+    "capture": [
+      {
+        "file": "capture.wav",
+        "id": 878611,
+        "name": "Stage Clear",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/878611/",
+        "dur": 1.971
+      }
+    ],
+    "ui_open": [
+      {
+        "file": "ui_open.wav",
+        "id": 878251,
+        "name": "UI Panel Slide Out",
+        "author": "Qvantor",
+        "url": "https://freesound.org/people/Qvantor/sounds/878251/",
+        "dur": 0.219
+      }
+    ],
+    "defeat": [
+      {
+        "file": "defeat.wav",
+        "id": 255107,
+        "name": "inception-sound.wav",
+        "author": "mikobuntu",
+        "url": "https://freesound.org/people/mikobuntu/sounds/255107/",
+        "dur": 2.105
+      }
+    ]
+  },
+  "music": {
+    "menu": {
+      "file": "menu.wav",
+      "id": 810393,
+      "name": "Evil sci-fi atmosphere in C",
+      "author": "Vospi",
+      "url": "https://freesound.org/people/Vospi/sounds/810393/",
+      "dur": 72.0
+    },
+    "battle": {
+      "file": "battle.wav",
+      "id": 622233,
+      "name": "Movie Action Trailer Marimba Female Male Choir Atmo Music Cinematic 120Bpm Mastered.wav",
+      "author": "szegvari",
+      "url": "https://freesound.org/people/szegvari/sounds/622233/",
+      "dur": 70.03
+    },
+    "tension": {
+      "file": "tension.wav",
+      "id": 117782,
+      "name": "ambient sounds 14.mp3",
+      "author": "burning-mir",
+      "url": "https://freesound.org/people/burning-mir/sounds/117782/",
+      "dur": 72.0
+    }
+  }
+}
