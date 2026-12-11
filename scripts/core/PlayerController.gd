@@ -368,7 +368,7 @@ func _on_entity_died(e: Entity, _killer: Entity) -> void:
 		EventBus.selection_changed.emit(selected.duplicate())
 	for k in control_groups.keys():
 		(control_groups[k] as Array).erase(e)
-	if _ability_units.has(e):
+	if e is Unit and _ability_units.has(e):
 		_ability_units.erase(e)
 
 

@@ -23,6 +23,10 @@ var _shapes: Dictionary = {}
 var _by_center: Dictionary = {}
 var _blocked_total: int = 0
 var _inv_cell: float = 0.5
+## Rótulo de região conectada (4-vizinhança) por célula livre; -1 = bloqueada. Recalculado sob demanda
+## quando algum bloqueio muda. Evita rodar o A* até um destino inalcançável (que varre a grade inteira).
+var _comp: PackedInt32Array = PackedInt32Array()
+var _comp_dirty: bool = true
 
 
 ## map_size: tamanho XZ (metros), mapa centrado na origem.
@@ -38,6 +42,7 @@ func setup(map_size: Vector2) -> void:
 	_shapes.clear()
 	_by_center.clear()
 	_blocked_total = 0
+	_comp_dirty = true
 	astar = AStarGrid2D.new()
 	astar.region = Rect2i(0, 0, width, height)
 	astar.cell_size = Vector2(1.0, 1.0)
@@ -45,7 +50,6 @@ func setup(map_size: Vector2) -> void:
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
-	astar.jumping_enabled = true
 	astar.update()
 
 
@@ -137,6 +141,7 @@ func _register(key: String, center: Vector3, cells: PackedInt32Array) -> void:
 		if n == 0:
 			_blocked_total += 1
 			astar.set_point_solid(_idx_cell(idx), true)
+			_comp_dirty = true
 
 
 @warning_ignore("integer_division")
@@ -159,6 +164,7 @@ func _unregister(key: String, center: Vector3) -> void:
 			if n <= 0:
 				_blocked_total -= 1
 				astar.set_point_solid(_idx_cell(idx), false)
+				_comp_dirty = true
 		_shapes.erase(k)
 		if _by_center.has(ck):
 			var arr: Array = _by_center[ck]
@@ -251,6 +257,17 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	if sc == tc:
 		out.append(dest)
 		return out
+	# Destino em outra região conectada: troca pelo ponto alcançável mais próximo dele (sem A* exaustivo).
+	var src_comp: int = _comp_at(sc)
+	if src_comp >= 0 and _comp_at(tc) != src_comp:
+		var alt: Vector2i = _nearest_in_comp(tc, src_comp, 40)
+		if alt.x < 0:
+			return out
+		tc = alt
+		dest = cell_to_world(alt)
+		if sc == tc:
+			out.append(dest)
+			return out
 	# Linha reta livre: dispensa o A*.
 	if has_line_of_sight(src, dest):
 		out.append(dest)
@@ -294,6 +311,72 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 		out.append(a_pos)
 		i = anchor + 1
 	return out
+
+
+## Região conectada da célula (-1 se bloqueada/fora da grade). Recalcula os rótulos se algo mudou.
+func _comp_at(c: Vector2i) -> int:
+	if c.x < 0 or c.y < 0 or c.x >= width or c.y >= height:
+		return -1
+	if _comp_dirty:
+		_rebuild_components()
+	return _comp[c.y * width + c.x]
+
+
+## Rotula as regiões livres por preenchimento (4-vizinhança, igual à conectividade do A* com diagonais só
+## sem obstáculos adjacentes).
+func _rebuild_components() -> void:
+	_comp_dirty = false
+	var n: int = width * height
+	_comp.resize(n)
+	_comp.fill(-1)
+	var stack := PackedInt32Array()
+	var label: int = 0
+	for start in n:
+		if _comp[start] != -1 or _count[start] > 0:
+			continue
+		_comp[start] = label
+		stack.append(start)
+		while not stack.is_empty():
+			var idx: int = stack[stack.size() - 1]
+			stack.resize(stack.size() - 1)
+			var x: int = idx % width
+			if x > 0 and _comp[idx - 1] == -1 and _count[idx - 1] == 0:
+				_comp[idx - 1] = label
+				stack.append(idx - 1)
+			if x < width - 1 and _comp[idx + 1] == -1 and _count[idx + 1] == 0:
+				_comp[idx + 1] = label
+				stack.append(idx + 1)
+			if idx >= width and _comp[idx - width] == -1 and _count[idx - width] == 0:
+				_comp[idx - width] = label
+				stack.append(idx - width)
+			if idx + width < n and _comp[idx + width] == -1 and _count[idx + width] == 0:
+				_comp[idx + width] = label
+				stack.append(idx + width)
+		label += 1
+
+
+## Célula da região `comp` mais próxima de `c` (anéis crescentes até max_r). (-1,-1) se nenhuma.
+func _nearest_in_comp(c: Vector2i, comp: int, max_r: int) -> Vector2i:
+	var best: Vector2i = Vector2i(-1, -1)
+	var best_d: int = 1 << 30
+	var found_ring: int = -1
+	for r in range(1, max_r + 1):
+		if found_ring >= 0 and r > found_ring + 1:
+			break
+		for dz in range(-r, r + 1):
+			var step: int = 1 if (dz == -r or dz == r) else 2 * r
+			var dx: int = -r
+			while dx <= r:
+				var cc := Vector2i(c.x + dx, c.y + dz)
+				if cc.x >= 0 and cc.y >= 0 and cc.x < width and cc.y < height and _comp[cc.y * width + cc.x] == comp:
+					var d: int = dx * dx + dz * dz
+					if d < best_d:
+						best_d = d
+						best = cc
+						if found_ring < 0:
+							found_ring = r
+				dx += step
+	return best
 
 
 ## Posição livre mais próxima (busca em espiral até max_radius_cells). Retorna `pos` se já livre.

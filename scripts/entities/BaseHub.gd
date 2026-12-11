@@ -160,7 +160,7 @@ func get_next_level_info() -> Dictionary:
 		info = {
 			"level": nl,
 			"cost": ld.get("cost", {}),
-			"time": float(ld.get("time", 45.0)),
+			"time": float(ld.get("time", 45.0)) * Balance.pace_time(),
 			"slots": int(ld.get("slots", 4)),
 			"pop": int(ld.get("pop", 40)),
 		}
@@ -193,7 +193,7 @@ func get_next_level_info() -> Dictionary:
 		info = {
 			"level": nl,
 			"cost": _xdef.get("upgrade_cost", {}),
-			"time": float(_xdef.get("upgrade_time", 40.0)),
+			"time": float(_xdef.get("upgrade_time", 40.0)) * Balance.pace_time(),
 			"slots": ns,
 			"pop": Balance.POP_PER_EXPANSION,
 		}
@@ -371,7 +371,7 @@ func _apply_stats(keep_ratio: bool) -> void:
 		base_hp = float(_xdef.get("hp", base_hp * 0.6))
 		base_sh = float(_xdef.get("shield", base_sh * 0.6))
 		base_reg = float(_xdef.get("shield_regen", base_reg * 0.6))
-	max_hp = maxf(base_hp * hp_mod, 1.0)
+	max_hp = maxf(base_hp * hp_mod * Balance.pace_struct_hp(), 1.0)
 	hp = max_hp * ratio
 	max_shield = base_sh * sh_mod
 	shield = max_shield * sh_ratio
@@ -477,7 +477,7 @@ func tick(delta: float) -> void:
 	if p != null:
 		speed = maxf(0.1, p.get_mod("build_speed", "building"))
 	if constructing:
-		var total := maxf(float(_xdef.get("build_time", 50.0)), 1.0)
+		var total := maxf(float(_xdef.get("build_time", 50.0)) * Balance.pace_time(), 1.0)
 		var prev := build_progress
 		build_progress = minf(1.0, build_progress + delta * speed / total)
 		hp = minf(max_hp, hp + max_hp * 0.9 * (build_progress - prev))

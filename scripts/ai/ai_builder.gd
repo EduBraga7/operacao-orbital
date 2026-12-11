@@ -150,7 +150,11 @@ func _make_wants(now: float) -> Array[Dictionary]:
 	var mh := I.main_hub()
 	# --- 1. abertura
 	var need := {}
+	var bdefs: Dictionary = pl.faction.get("buildings", {})
 	for id in P.opening:
+		# pula itens que o nível da base ainda não libera (ex.: Garagem exige nível 2); entram no passo 4
+		if int((bdefs.get(id, {}) as Dictionary).get("hub_level", 1)) > tech:
+			continue
 		need[id] = int(need.get(id, 0)) + 1
 		if _have(id) < int(need[id]):
 			w.append({"kind": "build", "id": id, "block": true})
@@ -172,9 +176,11 @@ func _make_wants(now: float) -> Array[Dictionary]:
 		order_tech = ["hangar", "armory"]
 	if not P.research or now < P.research_after:
 		order_tech = ["hangar"]
+	# produção de veículos (Garagem) vem antes do resto assim que o nível da base libera
+	order_tech.push_front("garage")
 	for id in order_tech:
 		if _have(id) < 1:
-			if id == "hangar" and tech < 2:
+			if int((bdefs.get(id, {}) as Dictionary).get("hub_level", 1)) > tech:
 				continue
 			w.append({"kind": "build", "id": id, "block": false})
 	# --- 5. extras de economia (principalmente nas expansões)

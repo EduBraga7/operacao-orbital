@@ -137,7 +137,7 @@ static func train(game: Game, pid: int, building: Building, unit_id: String) -> 
 		return fail(reason)
 	if not p.spend(cost, pop_cost):
 		return fail("Suprimentos insuficientes")
-	building.enqueue_unit(unit_id, cost, pop_cost, float(udef.get("build_time", 10.0)))
+	building.enqueue_unit(unit_id, cost, pop_cost, float(udef.get("build_time", 10.0)) * Balance.pace_unit_time())
 	return ok()
 
 
@@ -260,7 +260,7 @@ static func research(game: Game, pid: int, building: Building, upgrade_id: Strin
 	if not p.spend(cost):
 		return fail("Suprimentos insuficientes")
 	p.researching[upgrade_id] = true
-	building.start_research(upgrade_id, cost, float(def.get("time", 30.0)))
+	building.start_research(upgrade_id, cost, float(def.get("time", 30.0)) * Balance.pace_time())
 	return ok()
 
 

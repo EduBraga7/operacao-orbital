@@ -122,7 +122,9 @@ func unit_quality(d: Dictionary) -> float:
 		dps *= 1.2
 	var hp := float(d.get("hp", 100.0)) + float(d.get("shield", 0.0))
 	var cost: Dictionary = d.get("cost", {})
-	var price := float(cost.get("sup", 0)) + 1.3 * float(cost.get("ene", 0))
+	# Energia parada vale menos: com estoque alto, a IA prefere unidades que gastam energia.
+	var ene_w := 1.3 if I.pl.energy < 500.0 else 0.5
+	var price := float(cost.get("sup", 0)) + ene_w * float(cost.get("ene", 0))
 	var pr := hp * maxf(dps, 1.0) / 100.0
 	return pow(pr / maxf(price, 20.0), 0.7)
 

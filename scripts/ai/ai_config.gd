@@ -204,3 +204,19 @@ func configure(difficulty: String) -> void:
 			p.max_builds_per_think = 1
 		_:
 			configure("normal")
+			return
+	# Ritmo lento (Balance.PACE_AI): adia níveis, expansões, pesquisas e ondas na mesma proporção da economia.
+	var k := Balance.pace_ai()
+	if k != 1.0 and not p.passive:
+		p.ability_after *= k
+		p.power_after *= k
+		p.expand_after *= k
+		p.hub2_after *= k
+		p.hub3_after *= k
+		p.research_after *= k
+		p.tier2_after *= k
+		p.turret_after *= k
+		p.wave_first *= k
+		p.wave_base *= k
+		p.wave_growth *= k
+		p.wave_cooldown *= k

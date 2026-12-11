@@ -602,23 +602,49 @@ func _physics_process(delta: float) -> void:
 	if is_over or not is_setup_done or get_tree().paused:
 		return
 	elapsed += delta
+	var _t := Time.get_ticks_usec()
 	spatial.rebuild(entities)
+	_t = _perf_mark("spatial", _t)
 	for p in players:
 		p.tick(delta)
+	_t = _perf_mark("players", _t)
 	for ai in ai_directors:
 		if ai.player != null and ai.player.alive:
 			ai.tick(delta)
+	_t = _perf_mark("ai", _t)
 	var list: Array[Entity] = entities.duplicate()
 	for e in list:
 		if is_instance_valid(e) and e.alive:
 			e.tick(delta)
+	_t = _perf_mark("entities", _t)
+	if perf_enabled:
+		Unit.prof_enabled = true
+		for k in Unit.prof_parts.keys():
+			var ms := float(Unit.prof_parts[k]) / 1000.0
+			perf_peaks["u_" + str(k)] = maxf(float(perf_peaks.get("u_" + str(k), 0.0)), ms)
+		Unit.prof_parts.clear()
 	powers.tick(delta)
+	_t = _perf_mark("powers", _t)
 	mode.tick(delta)
+	_t = _perf_mark("mode", _t)
 	fog.tick(delta)
+	_t = _perf_mark("fog", _t)
 	_prune_timer += delta
 	if _prune_timer >= 2.0:
 		_prune_timer = 0.0
 		_prune_invalid()
+
+
+## Perfil por etapa (só quando perf_enabled): pico em ms de cada etapa do tick.
+var perf_enabled := false
+var perf_peaks: Dictionary = {}
+
+
+func _perf_mark(key: String, t0: int) -> int:
+	var now := Time.get_ticks_usec()
+	if perf_enabled:
+		perf_peaks[key] = maxf(float(perf_peaks.get(key, 0.0)), float(now - t0) / 1000.0)
+	return now
 
 
 ## Remove do registro referências a entidades liberadas sem passar por die() (defesa em profundidade).
@@ -1164,6 +1190,8 @@ func create_turret(pid: int, tslot: TurretSlot, turret_id: String, instant: bool
 func spawn_crate(pos: Vector3) -> SupplyCrate:
 	var c := SupplyCrate.new()
 	var reward: Dictionary = Balance.CRATE_VALUE.duplicate()
+	for k in reward.keys():
+		reward[k] = int(round(float(reward[k]) * Balance.pace_income()))
 	c.setup_crate(self, pos, reward)
 	c.position = Vector3(pos.x, 0.0, pos.z)
 	neutral_root.add_child(c)

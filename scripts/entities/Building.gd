@@ -148,7 +148,7 @@ func start_upgrade() -> void:
 	var up: Dictionary = def.get("upgrade", {})
 	upgrading = true
 	upgrade_progress = 0.0
-	_upgrade_total = maxf(float(up.get("time", 20.0)), 0.5)
+	_upgrade_total = maxf(float(up.get("time", 20.0)) * Balance.pace_time(), 0.5)
 	var up_cost: Dictionary = up.get("cost", {})
 	var p := get_player()
 	if p != null:
@@ -269,7 +269,7 @@ func _apply_stats(keep_ratio: bool) -> void:
 		var up: Dictionary = def.get("upgrade", {})
 		base_hp += float(up.get("hp_bonus", 0.0))
 		base_sh += float(up.get("shield_bonus", 0.0))
-	max_hp = maxf(base_hp * hp_mod, 1.0)
+	max_hp = maxf(base_hp * hp_mod * Balance.pace_struct_hp(), 1.0)
 	hp = max_hp * ratio
 	max_shield = base_sh * sh_mod
 	shield = max_shield * sh_ratio
@@ -338,7 +338,7 @@ func tick(delta: float) -> void:
 
 
 func _tick_construction(delta: float) -> void:
-	var total := maxf(float(def.get("build_time", 20.0)), 0.5)
+	var total := maxf(float(def.get("build_time", 20.0)) * Balance.pace_time(), 0.5)
 	var dp := delta * _build_speed() / total
 	var prev := build_progress
 	build_progress = minf(1.0, build_progress + dp)

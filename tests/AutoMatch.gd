@@ -53,6 +53,7 @@ func _ready() -> void:
 		get_tree().quit(3)
 		return
 	game = scene.instantiate()
+	game.perf_enabled = true
 	add_child(game)
 
 
@@ -101,7 +102,7 @@ func _player_summaries() -> Array:
 	for p in game.players:
 		out.append({"id": p.id, "faction": p.faction_id, "team": p.team, "alive": p.alive, "stats": p.stats,
 			"units": game.get_units(p.id).size(), "structures": game.get_structures(p.id).size()})
-	out.append({"perf": {"physics_ms_peak": snappedf(_phys_peak, 0.01), "entities_peak": _ents_peak}})
+	out.append({"perf": {"physics_ms_peak": snappedf(_phys_peak, 0.01), "entities_peak": _ents_peak, "sections_ms_peak": game.perf_peaks}})
 	return out
 
 

@@ -61,6 +61,10 @@ var stats := {
 }
 
 var _lp_timer: float = 0.0
+## Retomada: desvantagem atual (0..1), recarga da milícia e temporizador de reavaliação.
+var comeback: float = 0.0
+var _comeback_t: float = 0.0
+var _militia_cd: float = 0.0
 
 
 ## Inicializa a partir de um dicionário de MatchConfig.players. Aplica recursos iniciais
@@ -260,9 +264,76 @@ func recompute_income() -> void:
 				var inc3: Dictionary = cp.get_income()
 				sup += float(inc3.get("sup", 0.0))
 				ene += float(inc3.get("ene", 0.0))
-	supply_rate = sup * get_mod("income_sup") * income_mult
-	energy_rate = ene * get_mod("income_ene") * income_mult
+	supply_rate = sup * get_mod("income_sup") * income_mult * Balance.pace_income() * (1.0 + Balance.COMEBACK_SUPPLY_BONUS * comeback)
+	energy_rate = ene * get_mod("income_ene") * income_mult * Balance.pace_income()
 	EventBus.resources_changed.emit(id)
+
+
+## Valor (sup + ene) do exército vivo de um jogador.
+func _army_value(pid: int) -> float:
+	var v := 0.0
+	for u in game.get_units(pid):
+		if is_instance_valid(u) and u.alive:
+			var c: Dictionary = u.def.get("cost", {})
+			v += float(c.get("sup", 0)) + float(c.get("ene", 0))
+	return v
+
+
+## Mecânica de retomada (Balance.COMEBACK_*): só no ritmo lento (Aniquilação/Dominação).
+func _tick_comeback(delta: float) -> void:
+	if game == null or Balance.pace_income() == 1.0:
+		return
+	_militia_cd = maxf(0.0, _militia_cd - delta)
+	# câmbio de emergência (contínuo)
+	if comeback > 0.0 and energy > Balance.COMEBACK_ENE_KEEP:
+		var conv := minf(energy - Balance.COMEBACK_ENE_KEEP, Balance.COMEBACK_ENE_RATE * comeback * delta)
+		energy -= conv
+		supplies += conv * Balance.COMEBACK_ENE_TO_SUP
+	_comeback_t -= delta
+	if _comeback_t > 0.0:
+		return
+	_comeback_t = 3.0
+	var mine := _army_value(id)
+	var best := 0.0
+	for other in game.players:
+		if other != null and other.alive and other.team != team and other.team != C.HORDE_TEAM:
+			best = maxf(best, _army_value(other.id))
+	var prev := comeback
+	var deficit := 0.0
+	if best > 0.0:
+		deficit = 1.0 - mine / best
+	comeback = clampf((deficit - Balance.COMEBACK_START) / (1.0 - Balance.COMEBACK_START), 0.0, 1.0)
+	if absf(comeback - prev) > 0.01:
+		recompute_income()
+	if prev < 0.25 and comeback >= 0.25:
+		game.notify(id, "Reforços de Comando: renda de suprimento aumentada", "info")
+	_try_militia()
+
+
+func _try_militia() -> void:
+	if comeback < Balance.COMEBACK_MILITIA_MIN or _militia_cd > 0.0:
+		return
+	var hub := game.get_main_hub(id)
+	if hub == null or not hub.alive:
+		return
+	var threat := false
+	for e in game.query_radius(hub.global_position, Balance.COMEBACK_MILITIA_RADIUS):
+		if is_instance_valid(e) and e.alive and e is Unit and e.team != team and e.team >= 0:
+			threat = true
+			break
+	if not threat:
+		return
+	_militia_cd = Balance.COMEBACK_MILITIA_COOLDOWN
+	var list: Array = faction.get("start_units", [])
+	var fwd := Vector3(sin(start_facing), 0.0, cos(start_facing))
+	var side := Vector3(fwd.z, 0.0, -fwd.x)
+	var base := hub.global_position + fwd * (hub.radius + 6.0)
+	for i in list.size():
+		var pos := base + side * ((float(i) - float(list.size() - 1) * 0.5) * 5.0)
+		if game.pathfinder != null:
+			pos = game.pathfinder.nearest_free(pos)
+		game.spawn_unit(id, str(list[i]), pos, start_facing, false)
+	game.notify(id, "Milícia da colônia mobilizada para defender a base", "alert", hub.global_position)
 
 
 ## Recalcula pop_cap a partir das bases (nível da principal + Balance.POP_PER_EXPANSION por expansão).
@@ -315,6 +386,7 @@ func tick(delta: float) -> void:
 		energy += e
 		stats["supplies_gathered"] = float(stats["supplies_gathered"]) + s
 		stats["energy_gathered"] = float(stats["energy_gathered"]) + e
+	_tick_comeback(delta)
 	_lp_timer += delta
 	if _lp_timer >= Balance.LP_TIME_INTERVAL:
 		_lp_timer -= Balance.LP_TIME_INTERVAL

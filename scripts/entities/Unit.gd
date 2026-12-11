@@ -18,6 +18,8 @@ enum Order { IDLE, MOVE, ATTACK_MOVE, ATTACK, HOLD, CAPTURE, ABILITY }
 const SCAN_INTERVAL := 0.3
 const SEP_INTERVAL := 0.1
 const REPATH_BUDGET := 10
+## Orçamento de tempo de pathfinding por tick (µs), somado entre todas as unidades.
+const REPATH_BUDGET_USEC := 3000
 const MAX_QUEUE := 16
 
 var unit_id: String = ""
@@ -142,6 +144,7 @@ static var prof_parts: Dictionary = {}
 static var _scratch: Array[Entity] = []
 static var _rp_stamp: float = -1.0
 static var _rp_count: int = 0
+static var _rp_usec: int = 0
 
 
 func _ready() -> void:
@@ -238,7 +241,7 @@ func _apply_stats(keep_ratio: bool) -> void:
 		m_dmg = pl.get_mod("damage", _cls)
 		armor_add = _mod_add(pl, "armor_add")
 	var vet := clampi(veterancy, 0, Balance.VET_HP.size() - 1)
-	max_hp = float(def.get("hp", 100.0)) * m_hp * Balance.VET_HP[vet]
+	max_hp = float(def.get("hp", 100.0)) * m_hp * Balance.VET_HP[vet] * Balance.pace_unit_hp()
 	max_shield = float(def.get("shield", 0.0)) * m_shield
 	shield_regen = float(def.get("shield_regen", 0.0))
 	armor = clampf(float(def.get("armor", 0.0)) + armor_add, 0.0, 0.9)
@@ -1314,11 +1317,14 @@ func _request_path_inner(goal: Vector3, pf: Pathfinder) -> void:
 	if game.elapsed != _rp_stamp:
 		_rp_stamp = game.elapsed
 		_rp_count = 0
-	if _rp_count >= REPATH_BUDGET:
+		_rp_usec = 0
+	if _rp_count >= REPATH_BUDGET or _rp_usec >= REPATH_BUDGET_USEC:
 		_repath_cd = 0.04 + float(entity_id % 4) * 0.02
 		return
 	_rp_count += 1
+	var t_pf := Time.get_ticks_usec()
 	var p := pf.find_path(global_position, goal)
+	_rp_usec += Time.get_ticks_usec() - t_pf
 	_path_goal = goal
 	path_index = 0
 	_path_end = false
